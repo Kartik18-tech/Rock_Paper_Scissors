@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .b{
+        height : 120px;
+        width : 120px;
+        background-color: transparent;
+        border : 3px solid white;
+        margin-right : 10px;
+        border-radius : 60px;
+        cursor:pointer;
+        margin-bottom:40px;
+    }
+    body{
+        background-color: rgb(25,25,25);
+        color: white;
+        font-family: Arial;
+    }
+    .im{
+     
+        height:50px;
+        background: transparent;
+        border-radius : 200px;
+        
+    }
+    .res
+    {
+        font-size : 30px;
+        font-weight : bold;
+    }
+    .scr{
+        font-size : 20px;
+    }
+    .rs
+    {
+        height : 50px;
+        width : 100px;   
+        font-size : 20px;
+        cursor:pointer;
+    }
+</style>
+<body>
+    <h1>Rock Paper Scissors</h1>
+    <button class="b" onclick="play('Rock')"><img class="im"src="tnails\Rock-emoji.png"></button>
+    <button class="b" onclick="play('Paper')"><img class="im"src="tnails\Paper-emoji.png"></button>
+    <button class="b" onclick="play('Scissors')"><img class="im"src="tnails\Scissors-emoji.png"></button>
+    
+        <p class="res">You Win</p>
+        <p class="mov">You <img class="im"src="tnails/rock-emoji.png">  <img class="im" src="tnails/paper-emoji.png">Computer Paper</p>
+        <p class="scr"> Wins : 0 Lost : 0 Tie : 0 </p>
+        <button class="rs" onclick="score.wins=0;
+        score.lost=0;
+        score.tie=0;
+        localStrage.removeItem('score');"
+        >Reset</button>
+        <script> 
+            const score = JSON.parse(localStorage.getItem('score')) || 
+            {
+                win : 0,
+                lost : 0,
+                tie : 0
+
+            };
+            function computer()
+            {
+                let move = Math.random();
+                let res = '';
+                if(move < 0.3)
+            {
+                res = 'Rock';
+            }
+            else if(move > 0.3 && move < 0.6)
+            {
+                res = 'Paper';
+            }
+        else 
+        {
+            res = 'Scissors';
+        }
+        return res;
+            }
+            function play(mov)
+            {
+                let com = computer();
+                let ans = '';
+                    if(mov === 'Rock')
+                {
+                    if(com === 'Rock')
+                {
+                    ans = 'Tie';
+                }
+                else if(com === 'Paper')
+                {
+                    ans = 'Lost';
+                }
+                else
+                {
+                    ans = 'Win'; 
+                }
+                }
+                    else if(mov === 'Paper')
+                {
+                    if(com === 'Rock')
+                {
+                    ans = 'Lost';
+                }
+                else if(com === 'Paper')
+                {
+                    ans = 'Tie';
+                }
+                else
+                {
+                    ans = 'Lost'; 
+                }
+                }
+                else if(mov === 'Scissors')
+                {
+                    if(com === 'Rock')
+                {
+                    ans = 'Lost';
+                }
+                else if(com === 'Paper')
+                {
+                    ans = 'Win';
+                }
+                else
+                {
+                    ans = 'Tie';
+                }
+            }
+            if(ans === 'Win')
+            {
+                score.wins += 1;
+            }
+            else if(ans === 'Tie')
+            {
+                score.tie += 1;
+            }
+            else 
+            {
+                score.lost += 1;
+            }
+
+            localStorage.setItem('score',JSON.stringify(score));
+             document.querySelector('.res').innerHTML =`You ${ans}`;
+            document.querySelector('.mov').innerHTML = `You <img class="im" src="tnails/${mov}-emoji.png">    
+            Computer <img class="im" src="tnails/${com}-emoji.png">`;
+           
+            document.querySelector('.scr').innerHTML=`Wins :${score.wins}  Lost : ${score.lost} Tie : ${score.tie} `
+            
+            }
+        </script>
+    </body>
+    </html>
